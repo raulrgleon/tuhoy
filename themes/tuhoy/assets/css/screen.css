@@ -1028,3 +1028,28 @@ button:focus-visible {
 .th-opening { align-items: start; }
 .th-essential-story > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .th-opening-dek { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+
+.th-news-index ol { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:2rem; }
+.th-news-index li { display:flex; align-items:baseline; gap:.8rem; padding:.75rem 0; border-bottom:1px solid var(--color-rule-soft); }
+.th-news-index time { flex:0 0 3.3rem; font:600 .82rem var(--font-sans); color:var(--color-text-3); }
+.th-news-index li a { font:600 1.15rem/1.26 var(--font-serif); overflow-wrap:anywhere; }
+.th-news-index a:hover { text-decoration:underline; }
+@media(max-width:760px) { .th-news-index ol { grid-template-columns:1fr; } .th-news-index .th-section-head { flex-wrap:wrap; gap:.5rem; } }
+.th-article-body .th-subscribe .th-privacy-note { font: .87rem/1.35 var(--font-sans); margin:.8rem 0 0; }
+
+.th-temas{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;padding:1rem 0;border-bottom:1px solid #aaa;font:600 1rem/1.5 'Source Sans 3',sans-serif}
+.th-temas strong{color:var(--color-accent)}
+.th-temas a:hover,.th-temas a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+
+.th-early{display:inline-block;margin:0 0 1rem;font:600 1rem/1.4 'Source Sans 3',sans-serif;color:var(--color-accent);text-decoration:underline;text-underline-offset:3px}
+#boletin-tuhoy{scroll-margin-top:110px}
+@media(max-width:620px){.th-subscribe-form{display:flex;flex-direction:column;align-items:stretch;gap:.6rem}.th-subscribe-form input[type=email],.th-subscribe-form button{width:100%;min-height:46px;box-sizing:border-box;font-size:16px}}
+
+.th-context p{margin:.6rem 0 1rem}.th-context time{min-width:5em}.th-investigacion{border-top:2px solid var(--color-accent)}
+
+.th-archivo{margin:1.75rem 0;border-block:1px solid var(--color-rule);padding:.35rem 0}
+.th-archivo summary,.th-previas summary{cursor:pointer;font:600 1.05rem/1.4 'Source Sans 3',sans-serif;padding:.8rem 0}
+.th-archivo p{font-size:.95rem;margin:.3rem 0 1rem}
+.th-archivo div{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.th-archivo a{min-width:44px;line-height:44px;text-align:center;border:1px solid var(--color-rule);font-variant-numeric:tabular-nums}
+.th-archivo a:hover,.th-archivo a:focus-visible,.th-archivo summary:hover,.th-previas summary:hover{color:var(--color-accent);text-decoration:underline}

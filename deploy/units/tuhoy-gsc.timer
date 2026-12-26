@@ -1,0 +1,7 @@
+[Unit]
+Description=TuHoy datos de busqueda
+[Timer]
+OnCalendar=*-*-* 07:20:00 America/Chicago
+Persistent=yes
+[Install]
+WantedBy=timers.target

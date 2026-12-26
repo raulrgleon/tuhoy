@@ -43,11 +43,14 @@ def payload(platform,channel,item,video=None):
     if not title:raise ValueError('Missing headline')
     data={'channelId':channel,'text':title[:350]+'\n\n'+url,'schedulingType':'automatic','mode':'shareNow'}
     if platform=='threads':
+        copy = item.get('threads')
+        if copy and tt.utf16_len(copy + '\n\n' + url) <= 500:
+            data['text'] = copy + '\n\n' + url
         data['metadata']={'threads':{'linkAttachment':{'url':url}}}
     elif platform=='youtube':
         if not video or not video.startswith('https://tuhoy.com/content/media/') or not video.endswith('.mp4'):
             raise ValueError('Missing TuHoy video')
-        data['text']=tt.description_of(item)
+        data['text']=tt.description_of(dict(item, tiktok=item.get('youtube') or item.get('texto')))
         data['assets']=[{'video':{'url':video}}]
         data['metadata']={'youtube':{'title':tt.clip_utf16(title,90),'categoryId':'25','privacy':'public','madeForKids':False,'notifySubscribers':False,'isAiGenerated':True}}
     else:raise ValueError('Unsupported destination')

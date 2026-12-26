@@ -1,0 +1,14 @@
+[Unit]
+Description=TuHoy - resumen privado de audiencia
+After=network-online.target
+[Service]
+Type=oneshot
+User=raul
+WorkingDirectory=/home/raul/tuhoy-audiencia/panel
+ExecStart=/usr/bin/python3 -B build.py
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/raul/tuhoy-audiencia/panel
+TimeoutStartSec=180

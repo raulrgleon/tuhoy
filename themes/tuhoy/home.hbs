@@ -33,12 +33,21 @@
     {{/get}}
 
     {{> "reader-invitation"}}
+    <nav class="th-temas" aria-label="Temas y especiales">
+        <strong>En TuHoy</strong>
+        <a href="/cuba/">Cuba</a>
+        <a href="/venezuela/">Venezuela</a>
+        <a href="/tag/inmigracion/">Inmigración</a>
+        {{#get "tags" filter="slug:[tuhoy-investiga,el-pulso-de-cuba,tuhoy-en-cifras,vivir-en-estados-unidos,historias-de-nuestra-gente]" include="count.posts" limit="5"}}
+            {{#foreach tags}}{{#if count.posts}}<a href="{{url}}">{{name}}</a>{{/if}}{{/foreach}}
+        {{/get}}
+    </nav>
 
     {{!-- Solo contenido real etiquetado por la redacción; sin guías ficticias. --}}
-    {{#get "posts" filter="tag:vida-practica+tag:-hash-boletin" limit="3" include="tags,authors"}}
+    {{#get "posts" filter="tag:vivir-en-estados-unidos+tag:-hash-boletin" limit="3" include="tags,authors"}}
     {{#if posts}}
     <section class="th-section th-practical">
-        {{> "section-head" name="Vivir en Estados Unidos" section_url="/tag/vida-practica/"}}
+        {{> "section-head" name="Vivir en Estados Unidos" section_url="/tag/vivir-en-estados-unidos/"}}
         <div class="th-cols-3">
             {{#foreach posts}}{{> "story-col"}}{{/foreach}}
         </div>
@@ -119,10 +128,10 @@
     {{/if}}
     {{/get}}
 
-    {{#get "posts" filter="tag:comunidad+tag:-hash-boletin" limit="3" include="tags,authors"}}
+    {{#get "posts" filter="tag:historias-de-nuestra-gente+tag:-hash-boletin" limit="3" include="tags,authors"}}
     {{#if posts}}
     <section class="th-section th-community">
-        {{> "section-head" name="Historias de nuestra comunidad" section_url="/tag/comunidad/"}}
+        {{> "section-head" name="Historias de nuestra gente" section_url="/tag/historias-de-nuestra-gente/"}}
         <div class="th-cols-3">{{#foreach posts}}{{> "story-col"}}{{/foreach}}</div>
     </section>
     {{/if}}
@@ -167,4 +176,12 @@
     {{/if}}
     {{/get}}
 
+    {{#get "posts" filter="tag:tuhoy-investiga+tag:-hash-boletin" limit="3" include="tags"}}
+      {{#if posts}}<section class="th-section th-investigacion">
+      {{> "section-head" name="TuHoy Investiga" section_url="/tag/tuhoy-investiga/"}}
+      {{#foreach posts}}{{> "story-text"}}{{/foreach}}
+      </section>{{/if}}
+    {{/get}}
+    {{> "news-index"}}
+    {{> "archivo"}}
 </div>

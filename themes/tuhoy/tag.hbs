@@ -34,5 +34,29 @@
     </section>
     {{/match}}
 
+    {{#unless pagination.prev}}
+{{#match tag.slug "=" "cuba"}}
+{{#get "posts" filter="slug:[la-nochebuena-en-cuba-cuesta-hoy-hasta-107-veces-mas-que-en-1958,cuba-encamina-2026-al-peor-ano-turistico-desde-1993,trinidad-y-tobago-baja-el-nivel-diplomatico-con-cuba-y-cierra-su]" limit="3" order="published_at desc"}}
+ {{#if posts}}<section class="th-section th-news-index th-context">
+ <h2 class="th-section-name">Cuba en contexto</h2><p>Precios en la isla, turismo y relaciones con el Caribe.</p>
+ <ol>{{#foreach posts}}<li><time datetime="{{date published_at format="YYYY-MM-DD"}}">{{date published_at format="DD/MM/YY"}}</time><a href="{{url}}">{{title}}</a></li>{{/foreach}}</ol>
+ </section>{{/if}}{{/get}}
+{{/match}}
+{{#match tag.slug "=" "venezuela"}}
+{{#get "posts" filter="slug:[venezuela-reconoce-una-deuda-publica-de-us-237-544-millones,la-cpi-hace-publicas-ordenes-de-arresto-contra-dos-mandos-venezolanos,escuelas-de-caracas-siguen-entre-refugios-y-clases-reducidas]" limit="3" order="published_at desc"}}
+ {{#if posts}}<section class="th-section th-news-index th-context">
+ <h2 class="th-section-name">Venezuela en contexto</h2><p>Deuda pública, justicia y vida en las escuelas de Caracas.</p>
+ <ol>{{#foreach posts}}<li><time datetime="{{date published_at format="YYYY-MM-DD"}}">{{date published_at format="DD/MM/YY"}}</time><a href="{{url}}">{{title}}</a></li>{{/foreach}}</ol>
+ </section>{{/if}}{{/get}}
+{{/match}}
+{{#match tag.slug "=" "inmigracion"}}
+{{#get "posts" filter="slug:[la-corte-suprema-revisara-las-deportaciones-a-terceros-paises,jueza-frena-la-deportacion-de-salvadoreno-detenido-tras-ganar-1-millon,corte-de-apelaciones-abre-la-puerta-al-tps-venezolano-para-el-6-de]" limit="3" order="published_at desc"}}
+ {{#if posts}}<section class="th-section th-news-index th-context">
+ <h2 class="th-section-name">Inmigración en contexto</h2><p>Decisiones judiciales sobre deportaciones y protección temporal en Estados Unidos.</p>
+ <ol>{{#foreach posts}}<li><time datetime="{{date published_at format="YYYY-MM-DD"}}">{{date published_at format="DD/MM/YY"}}</time><a href="{{url}}">{{title}}</a></li>{{/foreach}}</ol>
+ </section>{{/if}}{{/get}}
+{{/match}}
+    {{/unless}}
     {{pagination}}
+    {{> "reader-invitation"}}
 </div>

@@ -1,0 +1,7 @@
+[Unit]
+Description=TuHoy emision de especiales
+[Timer]
+OnCalendar=*-*-* 05,11,17,20:48:00 America/Chicago
+AccuracySec=30s
+[Install]
+WantedBy=timers.target

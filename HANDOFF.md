@@ -391,3 +391,7 @@ Por instrucción expresa del propietario se retiró la aprobación humana por se
 - Respaldo de versión previa desde HEAD en /home/raul/tuhoy-no-channel-pause-backup-20261024/*.before.py; estados existentes preservados. Próximo: reconciliación habitual de ese envío; errores individuales no vuelven a congelar la cola.
 
 - Confirmación final del nuevo TikTok: GET sent y externalLink https://tiktok.com/@tuhoynoticias/video/7700398616980065549, sin error. La entrega real ya está confirmada; se sustituye el sending anterior de esta muestra.
+
+## 2026-12-26 UTC · main
+Integración sobre e166f89. Tema 1.7.6 cotejado con Ghost. Pasaron 18 pruebas de investigación con ejemplos ficticios. Las unidades de servicio son plantillas. Ver docs/OPERACION.md antes de instalar.
+Copia limpia verificada con 135 pruebas de scripts, 18 de investigación y el control de conversiones. No se requiere reinicio.

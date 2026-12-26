@@ -1,0 +1,15 @@
+[Unit]
+Description=TuHoy especiales en revision editorial
+After=network-online.target
+[Service]
+Type=oneshot
+User=raul
+WorkingDirectory=/home/raul/tuhoy-research
+ExecStart=/usr/bin/python3 -B especiales.py
+ProtectSystem=strict
+PrivateTmp=true
+NoNewPrivileges=yes
+ReadWritePaths=/home/raul/tuhoy-research/mesa
+UMask=0077
+TimeoutStartSec=12min
+Nice=12

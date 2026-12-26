@@ -1,0 +1,15 @@
+[Unit]
+Description=TuHoy publicacion de especiales verificados
+After=network-online.target
+[Service]
+Type=oneshot
+User=raul
+WorkingDirectory=/home/raul/tuhoy-research
+ExecStart=/usr/bin/python3 -B emitir.py
+NoNewPrivileges=yes
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/raul/tuhoy-research/mesa /home/raul/tuhoy-research/state
+UMask=0077
+TimeoutStartSec=10min
+Nice=12

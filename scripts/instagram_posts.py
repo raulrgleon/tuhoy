@@ -63,6 +63,10 @@ def load(path: Path, default: dict) -> dict:
 def due_posts(x_queue: dict, done: set[str], now: datetime) -> list[dict]:
     out = []
     for t in x_queue.get("pendientes", []):
+        if t.get("permiso"):
+            from tuhoy_permiso import social_ok
+            if not social_ok(t):
+                continue
         hora = datetime.fromisoformat(t["hora"])
         if t["id"] in done or hora > now or now - hora > MAX_DELAY:
             continue
@@ -200,7 +204,7 @@ def feature_image(env: dict, post_id: str) -> str | None:
 
 
 def caption(t: dict) -> str:
-    text = (t.get("texto") or t.get("titulo") or "").strip()
+    text = (t.get("instagram") or t.get("texto") or t.get("titulo") or "").strip()
     url = (t.get("url") or "").strip()
     pie = f"{text}\n\n{url}".strip() if url else text
     if len(pie) <= CAPTION_MAX:

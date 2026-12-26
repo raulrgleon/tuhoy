@@ -1,0 +1,7 @@
+[Unit]
+Description=TuHoy expedientes y testimonios
+[Timer]
+OnCalendar=*-*-* 11:35:00 America/Chicago
+AccuracySec=30s
+[Install]
+WantedBy=timers.target

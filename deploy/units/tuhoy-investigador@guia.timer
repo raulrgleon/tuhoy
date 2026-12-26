@@ -1,0 +1,7 @@
+[Unit]
+Description=TuHoy mesa privada guia
+[Timer]
+OnCalendar=*-*-* 09:00:00 America/Chicago
+AccuracySec=30s
+[Install]
+WantedBy=timers.target

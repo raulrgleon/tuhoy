@@ -1,0 +1,17 @@
+<section class="th-section th-news-index" aria-labelledby="th-news-heading">
+    <header class="th-section-head">
+        <h2 class="th-section-name" id="th-news-heading">Noticias por fecha</h2>
+        {{#if pagination.next}}<a class="th-section-more" href="{{page_url pagination.next}}">Noticias anteriores →</a>{{/if}}
+    </header>
+    <ol>
+        {{#foreach posts}}
+        <li><time datetime="{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}">{{date published_at format="D MMM"}}</time><a href="{{url}}">{{title}}</a></li>
+        {{/foreach}}
+    </ol>
+    {{#get "posts" limit="18" page="2" order="published_at desc"}}
+    {{#if posts}}
+    <details class="th-previas"><summary>Más noticias de días anteriores</summary><ol>
+    {{#foreach posts}}<li><time datetime="{{date published_at format="YYYY-MM-DDTHH:mm:ssZ"}}">{{date published_at format="D MMM"}}</time><a href="{{url}}">{{title}}</a></li>{{/foreach}}
+    </ol></details>
+    {{/if}}{{/get}}
+</section>

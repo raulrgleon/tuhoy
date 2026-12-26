@@ -51,6 +51,10 @@ def load(path: Path, default: dict) -> dict:
 def due_posts(x_queue: dict, done: set[str], now: datetime) -> list[dict]:
     out = []
     for t in x_queue.get("pendientes", []):
+        if t.get("permiso"):
+            from tuhoy_permiso import social_ok
+            if not social_ok(t):
+                continue
         hora = datetime.fromisoformat(t["hora"])
         if t["id"] in done or hora > now or now - hora > MAX_DELAY:
             continue
@@ -60,7 +64,7 @@ def due_posts(x_queue: dict, done: set[str], now: datetime) -> list[dict]:
 
 def publish(env: dict, t: dict) -> str:
     data = urllib.parse.urlencode(
-        {"message": t["texto"], "link": t["url"], "access_token": env["FB_PAGE_TOKEN"]}
+        {"message": t.get("facebook") or t["texto"], "link": t["url"], "access_token": env["FB_PAGE_TOKEN"]}
     ).encode()
     req = urllib.request.Request(f"{GRAPH}/{env['FB_PAGE_ID']}/feed", data=data, method="POST")
     try:
@@ -88,7 +92,7 @@ def main() -> int:
     due = due_posts(load(X_QUEUE, {}), done, now)[:PER_RUN]
     if args.dry_run:
         for t in due:
-            print(f"[{datetime.fromisoformat(t['hora']).strftime('%H:%M')}] {t['texto']}\n    {t['url']}\n")
+            print(f"[{datetime.fromisoformat(t['hora']).strftime('%H:%M')}] {t.get('facebook') or t['texto']}\n    {t['url']}\n")
         if not due:
             print("nada que publicar ahora")
         return 0

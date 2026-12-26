@@ -1,0 +1,15 @@
+[Unit]
+Description=TuHoy investigacion privada %i
+After=network-online.target
+[Service]
+Type=oneshot
+User=raul
+WorkingDirectory=/home/raul/tuhoy-research
+ExecStart=/usr/bin/python3 -B editor.py %i
+ProtectSystem=strict
+ReadWritePaths=/home/raul/tuhoy-research/state
+PrivateTmp=true
+NoNewPrivileges=yes
+UMask=0077
+TimeoutStartSec=9min
+Nice=10

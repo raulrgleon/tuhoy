@@ -1,0 +1,14 @@
+[Unit]
+Description=TuHoy Search Console lectura
+After=network-online.target
+[Service]
+Type=oneshot
+User=raul
+WorkingDirectory=/home/raul/tuhoy-audiencia/gsc
+ExecStart=/usr/bin/python3 -I buscar.py
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/raul/tuhoy-audiencia/gsc
+TimeoutStartSec=240

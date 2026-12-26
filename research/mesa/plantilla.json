@@ -1,0 +1,14 @@
+{
+  "referencia_consentimiento": "",
+  "valido_hasta": "",
+  "adulto": false,
+  "identidad_verificada": false,
+  "consentimiento_web": false,
+  "consentimiento_redes": false,
+  "permiso_procesamiento_ia": false,
+  "anonimizado": false,
+  "revocado": false,
+  "testimonio": "",
+  "contraste": "",
+  "clave_publica": ""
+}

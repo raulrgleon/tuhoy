@@ -8,7 +8,7 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "{{@site.url}}/"},
-        {"@type": "ListItem", "position": 2, "name": "{{primary_tag.name}}", "item": "{{@site.url}}/tag/{{primary_tag.slug}}/"}
+        {"@type": "ListItem", "position": 2, "name": "{{primary_tag.name}}", "item": "{{@site.url}}{{#match primary_tag.slug "=" "cuba"}}/cuba/{{else match primary_tag.slug "=" "venezuela"}}/venezuela/{{else}}/tag/{{primary_tag.slug}}/{{/match}}"}
     ]
 }
 </script>
@@ -23,7 +23,7 @@
     "@type": "BreadcrumbList",
     "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "{{@site.url}}/"},
-        {"@type": "ListItem", "position": 2, "name": "{{name}}", "item": "{{@site.url}}/tag/{{slug}}/"}
+        {"@type": "ListItem", "position": 2, "name": "{{name}}", "item": "{{@site.url}}{{#match slug "=" "cuba"}}/cuba/{{else match slug "=" "venezuela"}}/venezuela/{{else}}/tag/{{slug}}/{{/match}}"}
     ]
 }
 </script>

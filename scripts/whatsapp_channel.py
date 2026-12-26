@@ -60,7 +60,7 @@ def fecha_larga(d: datetime) -> str:
 
 
 def pie(t: dict) -> str:
-    text = (t.get("texto") or t.get("titulo") or "").strip()
+    text = (t.get("whatsapp") or t.get("texto") or t.get("titulo") or "").strip()
     url = (t.get("url") or "").strip()
     return f"{text}\n\n{url}".strip() if url else text
 
@@ -69,6 +69,10 @@ def pick_today(x_queue: dict, done: set[str], now: datetime, n: int) -> list[dic
     today = now.date()
     out = []
     for t in x_queue.get("pendientes", []):
+        if t.get("permiso"):
+            from tuhoy_permiso import social_ok
+            if not social_ok(t):
+                continue
         hora = datetime.fromisoformat(t["hora"])
         if hora.date() != today or t["id"] in done:
             continue

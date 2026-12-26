@@ -1,0 +1,16 @@
+[Unit]
+Description=TuHoy resumen privado de suscripciones
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/tuhoy-conversiones.py
+Group=raul
+EnvironmentFile=/etc/tuhoy-conversiones.conf
+StateDirectory=tuhoy-conversiones
+StateDirectoryMode=0750
+UMask=0027
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+TimeoutStartSec=60

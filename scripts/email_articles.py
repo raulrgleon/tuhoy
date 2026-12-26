@@ -210,7 +210,17 @@ def intake_folders(client):
 
 def poll_mailbox(app,initialize=False):
  with imaplib.IMAP4_SSL('imap.gmail.com',timeout=25) as client:
-  client.login(os.environ['TUHOY_IMAP_USER'],os.environ['TUHOY_IMAP_PASSWORD'])
+  try:
+   client.login(os.environ['TUHOY_IMAP_USER'],os.environ['TUHOY_IMAP_PASSWORD'])
+  except imaplib.IMAP4.abort:
+   raise
+  except imaplib.IMAP4.error as ex:
+   response=str(ex).upper()
+   if 'APPLICATION-SPECIFIC PASSWORD REQUIRED' in response:
+    raise RuntimeError('Gmail IMAP login requires an app password') from None
+   if 'AUTHENTICATIONFAILED' in response or 'INVALID CREDENTIALS' in response:
+    raise RuntimeError('Gmail IMAP rejected the configured credentials') from None
+   raise RuntimeError('Gmail IMAP login failed') from None
   folders=intake_folders(client)
   for folder in folders:
    typ,_=client.select(folder,readonly=True)
@@ -265,4 +275,5 @@ def main():
 if __name__=='__main__':
  try:main()
  except Exception as ex:
-  print('Intake failed:',type(ex).__name__,flush=True);raise SystemExit(1)
+  diagnostic=str(ex) if type(ex) is RuntimeError and str(ex) in ('Gmail IMAP login requires an app password','Gmail IMAP rejected the configured credentials','Gmail IMAP login failed') else type(ex).__name__
+  print('Intake failed:',diagnostic,flush=True);raise SystemExit(1)

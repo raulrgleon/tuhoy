@@ -1,0 +1,17 @@
+[Unit]
+Description=TuHoy cached English reading translations
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=raul
+WorkingDirectory=/home/raul/tuhoy
+# Install only after preparing the dedicated writable Ghost media directory.
+EnvironmentFile=/etc/tuhoy-translation.conf
+ExecStart=/usr/bin/python3 /home/raul/tuhoy/scripts/translate_site.py --publish-dir ${TUHOY_I18N_PUBLIC_DIR}
+UMask=0077
+TimeoutStartSec=30min
+Nice=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full

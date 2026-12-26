@@ -57,7 +57,11 @@ def log(msg: str) -> None:
 
 
 def load(path: Path, default):
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+    data=json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+    if path==X_QUEUE and isinstance(data,dict) and any(t.get("permiso") for t in data.get("pendientes",[])):
+        from tuhoy_permiso import social_ok
+        data["pendientes"]=[t for t in data["pendientes"] if not t.get("permiso") or social_ok(t)]
+    return data
 
 
 def save_json(path: Path, data: dict, mode: int = 0o600) -> None:
@@ -98,7 +102,7 @@ def title_of(t: dict) -> str:
 
 
 def description_of(t: dict) -> str:
-    text = (t.get("texto") or t.get("titulo") or "").strip()
+    text = (t.get("tiktok") or t.get("texto") or t.get("titulo") or "").strip()
     url = (t.get("url") or "").strip()
     pie = f"{text}\n\n{url}".strip() if url else text
     if utf16_len(pie) <= DESC_MAX:

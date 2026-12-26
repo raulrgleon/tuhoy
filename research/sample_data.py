@@ -1,0 +1,5 @@
+"""Datos inventados sin dependencias externas para probar la publicación."""
+def example():
+ a=dict(headline='El barrio recupera la biblioteca de la plaza',deck='Un antiguo almacén vuelve a abrir como sala de lectura.',body='Las familias eligieron los libros del primer estante. La sala es gratuita y abrirá el sábado. El nuevo espacio reúne mapas y novelas.',pendiente='Pregunta interna',social='La plaza recupera su biblioteca.')
+ row=dict(texto='El barrio recupera la biblioteca de la plaza',facebook='El antiguo almacén abre como sala de lectura gratuita.',threads='¿Quién eligió los libros? Las familias del barrio.',instagram='Mapas y novelas llenan los estantes.',video='El sábado abre la nueva sala.',youtube='Así se recuperó un almacén junto a la plaza.',whatsapp='Biblioteca del barrio. La entrada es gratuita.',boletin=False)
+ return dict(article=a,redes=row,section='El pulso de Cuba',sources=[dict(name='Fuente de ejemplo',title='Apertura de la sala',date='2026-01-01',url='https://example.org/nota')])

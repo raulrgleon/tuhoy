@@ -320,7 +320,7 @@ def source_name(url: str, raw: str = "", fallback: str = "") -> str:
 
 
 def large_photo_candidates(raw: str, article_url: str, image_url: str) -> list[str]:
-    """Only declared srcset variants of the same source photo; never upscale."""
+    """Only explicitly declared variants of the same source photo; never upscale."""
     def identity(url):
         parts=urllib.parse.urlsplit(url)
         filename=parts.path.rsplit('/',1)[-1]
@@ -332,6 +332,16 @@ def large_photo_candidates(raw: str, article_url: str, image_url: str) -> list[s
             if len(pieces)!=2 or not re.fullmatch(r'\d+w',pieces[1]):continue
             url=urllib.parse.urljoin(article_url,pieces[0]);width=int(pieces[1][:-1])
             if width>=1200 and identity(url)==target and urllib.parse.urlsplit(url).scheme=='https':candidates.append((width,url))
+    # Some publisher pages declare a full-size original outside srcset.
+    # Require a literal URL for the same asset, not a guessed transformation.
+    parts = urllib.parse.urlsplit(image_url)
+    if (parts.scheme == 'https' and parts.netloc == 'media.cnn.com'
+            and parts.path.startswith('/api/v1/images/stellar/prod/')):
+        for link in re.findall(r"""https://media[.]cnn[.]com/[^\s"'<>]+""", html.unescape(raw)):
+            variant = urllib.parse.urlsplit(link)
+            if (link != image_url and variant.path == parts.path and variant.query == 'c=original'
+                    and not variant.fragment):
+                candidates.append((1200,link))
     return list(dict.fromkeys(u for _,u in sorted(candidates,reverse=True)))[:3]
 
 def photo_width(blob: bytes) -> int:
@@ -373,7 +383,9 @@ def source_photo(article_url: str, raw: str | None = None) -> tuple[bytes, str, 
     if best_width and best_width<1200:
         for candidate in large_photo_candidates(raw,article_url,img):
             try:
-                larger=http_get(candidate,timeout=20,referer=article_url)
+                req=urllib.request.Request(candidate,headers={"User-Agent":BROWSER,"Referer":article_url})
+                with urllib.request.urlopen(req,timeout=20,context=CTX) as response:
+                    larger=response.read(20*1024*1024+1)
                 if len(larger)>20*1024*1024:continue
                 width=photo_width(larger)
                 if width>best_width and ghost_image(larger):blob,best_width=larger,width
@@ -702,12 +714,16 @@ def extract_article(url: str, limit: int = 1800) -> str:
         log(f"extract fail {url} {e}")
         return ""
     raw = re.sub(r"<figcaption.*?</figcaption>", " ", raw, flags=re.S | re.I)
+    # Include short timetable rows, keeping their place in the article.
+    raw = re.sub(r"(?is)<li\b[^>]*>((?:(?!<li\b|</li>).)*?\d{1,2}:\d{2}(?:(?!<li\b|</li>).)*)</li>",
+                 r"<p>\1</p>", raw)
     text = strip_html(raw)
+    text = re.sub(r"(?i)(\d{1,2}:\d{2})\s*([ap])\.\s*m\.", r"\1 \2·m·", text)
     # drop leftover menus / cookies
     cut = []
     for sent in re.split(r"(?<=[\.\!\?])\s+", text):
         sent = BYLINE_RE.sub("", sent)
-        if len(sent) < 50:
+        if len(sent) < 50 and not re.search(r"\d{1,2}:\d{2}", sent):
             continue
         if looks_like_nav(sent):
             continue
@@ -716,7 +732,7 @@ def extract_article(url: str, limit: int = 1800) -> str:
         cut.append(sent.strip())
         if sum(len(x) for x in cut) > limit:
             break
-    return " ".join(cut)
+    return re.sub(r"([apAP])·m·", r"\1. m.", " ".join(cut))
 
 
 def trim_to_headline(text: str, *titles: str) -> str:
@@ -1022,6 +1038,40 @@ def collect(force_inmig: bool, limit: int, feeds: list[str] | None = None) -> li
     return out
 
 
+def contrast_source(item, primary):
+    """Only consider a second article from the existing feed pool."""
+    other = item.get("contrast")
+    if not other or not other.get("url"):
+        return None
+    def domain(url):
+        return (urllib.parse.urlsplit(url).hostname or "").removeprefix("www.")
+    title = other["title"]
+    shared = tokens(title) & tokens(item["title"])
+    shared -= set("para como ante sobre tras desde contra entre hasta este esta estos estas porque cuando según dice nuevo nueva años después".split())
+    if len(shared) < 2 or not similar(title, item["title"]):
+        return None
+    url = other["url"]
+    host = domain(url)
+    original = domain(primary["url"])
+    if (not url.startswith("https://") or not host or not original or host == "news.google.com"
+            or host == original or host.endswith("." + original) or original.endswith("." + host)
+            or (other.get("source") and norm_title(other["source"]) == norm_title(primary["name"]))):
+        return None
+    text = trim_to_headline(extract_article(url, limit=5500), title, headline_es(title))
+    if len(text) < 600 or len(shared & tokens(text)) < 2 or len(shared & tokens(primary["text"])) < 2:
+        return None
+    if re.search(r"data-[a-z-]+=", text):
+        return None
+    def shingles(s):
+        words = norm_title(s).split()
+        return {tuple(words[i:i+5]) for i in range(len(words)-4)}
+    a, b = shingles(primary["text"]), shingles(text)
+    if len(a & b) >= 0.55 * min(len(a), len(b)):
+        return None
+    return {"name": other.get("source") or host, "url": clean_source_url(url),
+            "title": title, "text": text}
+
+
 def publish_item(ghost: Ghost, item: dict, force_inmig: bool, known: list[str], state: dict) -> bool:
     title = headline_es(item["title"])
     if any(similar(title, k) for k in known):
@@ -1062,6 +1112,12 @@ def publish_item(ghost: Ghost, item: dict, force_inmig: bool, known: list[str], 
                 "text": re.sub(r"\s+", " ", full).strip(),
             }
         ]
+        try:
+            second = contrast_source(item, sources[0])
+            if second:
+                sources.append(second)
+        except Exception as exc:
+            log(f"contraste no disponible: {type(exc).__name__}")
         try:
             written = writer.write_article(sources, inmigracion=force_inmig, log=log, recent=recent_style(ghost))
         except Exception as e:
