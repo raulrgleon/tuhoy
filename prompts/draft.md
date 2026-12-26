@@ -10,6 +10,10 @@ Estos ejemplos usan hechos INVENTADOS. Sirven solo como referencia de calidad, v
 
 {examples}
 
+# Qué aporta esta nota
+
+Identifica una pregunta concreta que los datos permitan responder. Si hay un documento original, atribuye la disposición relevante, la fecha y su alcance sin extrapolar. Si varias notas reproducen el mismo origen, atribuye ese origen y evita fingir corroboración independiente. Cuando solo haya una fuente, nómbrala en el texto y distingue sus afirmaciones de los hechos comprobados. Si hay discrepancias materiales, explica qué sostiene cada fuente y qué falta por confirmar. No inventes entrevistas, cálculos, cifras, enlaces ni reportería propia.
+
 # Fuentes de esta nota
 
 Es lo único que sabes de la historia. Todo lo que escribas tiene que poder rastrearse hasta aquí.

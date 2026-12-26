@@ -1,0 +1,8 @@
+diario/
+*.csv
+*.json
+*.jsonl
+*.tmp
+*.log
+pool
+results

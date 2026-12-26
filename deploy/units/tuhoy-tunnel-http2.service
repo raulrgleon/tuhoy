@@ -1,0 +1,14 @@
+[Unit]
+Description=DNET Cloudflare connector over TCP
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+[Service]
+Type=notify
+ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel --protocol http2 --metrics 127.0.0.1:20341 run --token-file /etc/cloudflared/token
+TimeoutStartSec=90
+Restart=always
+RestartSec=20s
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

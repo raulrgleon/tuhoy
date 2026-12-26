@@ -395,3 +395,16 @@ Por instrucción expresa del propietario se retiró la aprobación humana por se
 ## 2026-12-26 UTC · main
 Integración sobre e166f89. Tema 1.7.6 cotejado con Ghost. Pasaron 18 pruebas de investigación con ejemplos ficticios. Las unidades de servicio son plantillas. Ver docs/OPERACION.md antes de instalar.
 Copia limpia verificada con 135 pruebas de scripts, 18 de investigación y el control de conversiones. No se requiere reinicio.
+
+## 2026-12-26 UTC · main
+Investigación y enlaces a Cuba e inmigración para próximas ediciones. 18 pruebas de investigación superadas en copia aislada. Informe diario privado de indexación configurado en DNET, con prueba simulada.
+
+## 2026-12-26 UTC · main 6d23b69 · Codex
+Conector adicional HTTP/2 probado junto a QUIC, cuatro conexiones en cada uno. Monitor privado de DNET cada cinco minutos. Copia privada previa a cambios de enlaces en fase2. Se mantienen las ediciones locales previas.
+
+Codex · main 6d23b69. Enlaces fechados de archivo en edición e investigación, excluidos testimonios. Selección y borrador con atribución y contraste. 138 pruebas de scripts y 18 de investigación superadas en copia.
+
+Codex · main 6d23b69 · 2026-12-26 UTC. 14 notas actualizadas en Ghost sin alterar su URL o fecha. Copias lexical originales privadas en DNET. Pruebas finales en servidor 138 + 18. Seguimiento diario de 277 URL y la cohorte de 14. Primera consulta de las 14 sin nuevo rastreo. Pendiente medir evolución. No se hizo push.
+
+## 2026-12-26 UTC · main · Codex
+Sincronización de enlaces, investigación, seguimiento de indexación y plantillas del túnel. Copia aislada verificada con 158 pruebas y control del panel. El respaldo de las 14 notas queda fuera de Git. La actualización del repositorio no requiere reiniciar servicios.

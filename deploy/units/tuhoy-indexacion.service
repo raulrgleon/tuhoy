@@ -1,0 +1,11 @@
+[Unit]
+Description=TuHoy auditoría privada de indexación
+[Service]
+Type=oneshot
+Environment=PYTHONPATH=%h/tuhoy-audiencia/gsc
+WorkingDirectory=%h/tuhoy-audiencia/indexacion
+ExecStart=/usr/bin/python3 -B %h/tuhoy-audiencia/indexacion/daily.py
+UMask=0077
+Nice=15
+NoNewPrivileges=yes
+TimeoutStartSec=55min

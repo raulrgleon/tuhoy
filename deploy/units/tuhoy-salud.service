@@ -1,0 +1,8 @@
+[Unit]
+Description=TuHoy comprobación de túneles y mapas
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B %h/tuhoy-audiencia/indexacion/fase2/monitor.py
+TimeoutStartSec=45s
+NoNewPrivileges=yes
+UMask=0077

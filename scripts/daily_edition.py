@@ -29,6 +29,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import context_links
 import writer  # noqa: E402
 from editorial_controls import edition_lock, licensed_source, commons_license, record_image
 
@@ -1136,6 +1137,7 @@ def publish_item(ghost: Ghost, item: dict, force_inmig: bool, known: list[str], 
     title = written["headline"]
     body = written["html"]
     excerpt = written["deck"]
+    body = context_links.enrich(ghost, title, excerpt, body, log)
 
     tags = classify(source_title, text, force_inmig)
     slug_tag = primary_slug(tags)

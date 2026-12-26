@@ -30,6 +30,10 @@ def publish(g,d,data,checkpoint,*,story=None,guard=None):
  body=''.join('<p>'+e(p.strip())+'</p>' for p in a['body'].split('\n') if p.strip())
  if story:body+='<p><em>Testimonio anonimizado y publicado con autorización de la persona protagonista.</em></p>'
  else:body+='<h3>Fuentes</h3><ul>'+''.join(f"""<li><a href="{e(x['url'])}">{e(x['name'])}</a> · {e(x['date'])}</li>""" for x in d['sources'])+'</ul>'
+ if not story:
+  body=daily.context_links.enrich(g,title,deck,body)
+  if section==slots['pulso']:body+='<p><a href="https://tuhoy.com/cuba/">Más noticias de Cuba</a></p>'
+  elif section==slots['guia']:body+='<p><a href="https://tuhoy.com/tag/inmigracion/">Más noticias sobre inmigración</a></p>'
  tags=[section] if story else [section,'Cuba' if section==slots['pulso'] else 'Estados Unidos']
  if section==slots['guia']:tags.append('Inmigración')
  tags.append(daily.IA_TAG)
